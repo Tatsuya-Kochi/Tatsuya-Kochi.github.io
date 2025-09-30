@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>あなたの名前 | ポートフォリオ</title>
+  <meta name="description" content="あなたの名前のポートフォリオ。自己紹介、プロジェクト、経歴、連絡先。" />
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0ea5e9" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="あなたの名前 | ポートフォリオ" />
+  <meta property="og:description" content="自己紹介、プロジェクト、経歴、連絡先。" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:url" content="https://<your-username>.github.io/" />
+  <link rel="icon" href="/favicon.ico" />
+  
+  <style>
+    :root {
+      --bg: #0b1020;           /* 背景(ダーク) */
+      --panel: #101631;        /* カード背景 */
+      --text: #e6e8ef;         /* 文字色 */
+      --muted: #b5bdd1;        /* 補助文字色 */
+      --accent: #59d0ff;       /* アクセント */
+      --accent-2: #6ee7b7;     /* アクセント2 */
+      --border: #243056;       /* 枠線 */
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+    :root.light {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0ea5e9;
+      --accent-2: #16a34a;
+      --border: #e2e8f0;
+      --shadow: 0 8px 20px rgba(2,6,23,.06);
+    }
+    html,body{height:100%}
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(89,208,255,.18), transparent 60%),
+                  radial-gradient(1000px 600px at -20% 20%, rgba(110,231,183,.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a{color:var(--accent); text-decoration: none}
+    img{max-width:100%; display:block}
+    .container{max-width:1100px; padding:0 20px; margin:0 auto}
+    .skip{position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip:focus{position:fixed; left:12px; top:12px; width:auto; height:auto; padding:.6rem .9rem; background:var(--panel); border:1px solid var(--border); border-radius:.6rem; z-index:1000}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter: saturate(140%) blur(8px);}
+    .nav{border-bottom:1px solid var(--border); background: color-mix(in srgb, var(--bg) 85%, transparent);}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .brand .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)}
+    .nav-links{display:flex; gap:18px; align-items:center}
+    .nav-links a{padding:8px 10px; border-radius:10px}
+    .nav-links a:hover{background:color-mix(in srgb, var(--panel) 60%, transparent)}
+    .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.6rem .9rem; border:1px solid var(--border); border-radius:12px; background:linear-gradient(180deg, color-mix(in srgb, var(--panel) 70%, transparent), var(--panel)); box-shadow: var(--shadow)}
+    .btn:hover{transform: translateY(-1px)}
+    .ghost{background:transparent; border-color:var(--border)}
+    .icon{font-variation-settings: 'OPSZ' 24}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.3fr 1fr; gap:28px; align-items:center; padding:48px 0}
+    .badge{display:inline-flex; align-items:center; gap:.4rem; font-size:.85rem; color:var(--muted); border:1px solid var(--border); padding:.35rem .6rem; border-radius:999px; background:color-mix(in srgb, var(--panel) 50%, transparent)}
+    h1{font-size:clamp(28px, 4vw, 42px); line-height:1.15; margin:.6rem 0}
+    .lead{font-size:1.05rem; color:var(--muted); margin:1rem 0 1.5rem}
+    .hero-card{background:linear-gradient(180deg, color-mix(in srgb, var(--panel) 70%, transparent), var(--panel)); border:1px solid var(--border); border-radius:16px; padding:18px}
+    .kpis{display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:12px}
+    .kpi{border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; background:color-mix(in srgb, var(--panel) 60%, transparent)}
+    .kpi b{font-size:1.25rem}
+
+    /* Sections */
+    section{padding:28px 0}
+    .section-title{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+    .section-title h2{margin:0; font-size:1.4rem}
+    .grid{display:grid; gap:14px}
+    @media (min-width: 760px){ .grid.cols-2{grid-template-columns: repeat(2, 1fr)} .grid.cols-3{grid-template-columns: repeat(3, 1fr)} }
+    .card{border:1px solid var(--border); border-radius:14px; padding:14px; background:linear-gradient(180deg, color-mix(in srgb, var(--panel) 70%, transparent), var(--panel)); box-shadow: var(--shadow)}
+    .card h3{margin:0 0 .3rem; font-size:1.05rem}
+    .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+    .tag{font-size:.8rem; color:var(--muted); border:1px dashed var(--border); padding:.25rem .5rem; border-radius:999px}
+
+    /* Timeline */
+    .timeline{position:relative; margin-left:6px}
+    .timeline:before{content:""; position:absolute; left:14px; top:0; bottom:0; width:2px; background:var(--border)}
+    .tl-item{position:relative; padding-left:44px; margin:14px 0}
+    .tl-item:before{content:""; position:absolute; left:7px; top:6px; width:16px; height:16px; border-radius:50%; background:var(--panel); border:2px solid var(--accent)}
+    .tl-item time{font-size:.85rem; color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border); padding:24px 0; color:var(--muted)}
+
+    /* Utilities */
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .spacer{height:12px}
+    .hide{display:none}
+
+    /* Mobile */
+    .menu-btn{display:none}
+    @media (max-width: 760px){
+      .hero{grid-template-columns: 1fr}
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex}
+      .nav-open .nav-links{display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:10px 0}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="ホーム">
+        <span class="dot" aria-hidden="true"></span>
+        <span>あなたの名前</span>
+      </a>
+      <nav aria-label="主要">
+        <button class="btn ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">メニュー</button>
+        <div id="navLinks" class="nav-links">
+          <a href="#about">自己紹介</a>
+          <a href="#projects">プロジェクト</a>
+          <a href="#experience">経歴</a>
+          <a href="#contact">連絡先</a>
+          <button id="themeBtn" class="btn" type="button" aria-pressed="false">テーマ切替</button>
+          <a class="btn" href="/resume.pdf" download>履歴書PDF</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div>
+        <span class="badge">👋 こんにちは、<b>あなたの名前</b>です</span>
+        <h1>プロダクト志向の開発者 / 研究者。<br>暗号・AR・学習ツールが好き。</h1>
+        <p class="lead">自作アプリと研究プロジェクトを中心に、設計から実装・検証まで一気通貫で取り組んでいます。GitHubと論文・発表資料を公開中。</p>
+        <div class="row">
+          <a class="btn" href="https://github.com/<your-username>" target="_blank" rel="noopener">GitHubを見る</a>
+          <a class="btn ghost" href="#projects">プロジェクトへ</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="概要">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:700">現在</div>
+            <div class="muted">東京工科大学大学院 / 個人開発</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">専門</div>
+            <div class="muted">ZK-STARK, Hash, Flutter, Rust</div>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>10+</b><div>公開リポジトリ</div></div>
+          <div class="kpi"><b>5</b><div>主要プロジェクト</div></div>
+          <div class="kpi"><b>3</b><div>学会・発表</div></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-title"><h2 id="about-title">自己紹介</h2></div>
+      <div class="card">
+        <p>暗号学とユーザ体験の交差点に関心があります。特に <b>STARK</b> 系の証明系、<b>Rescue/Griffin/Anemoi</b> などのハッシュ、<b>Flutter</b> や <b>Web AR</b> を使った学習ツールの開発を進めています。研究・開発・デザインを横断して、価値あるプロダクトづくりを目指しています。</p>
+        <div class="tags">
+          <span class="tag">Rust</span><span class="tag">Flutter/Dart</span><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">ZK-STARK</span><span class="tag">Hash</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-title"><h2 id="projects-title">プロジェクト</h2></div>
+      <div class="grid cols-3">
+        <article class="card" aria-labelledby="p1-title">
+          <h3 id="p1-title">英単語壁紙メーカー (Flutter)</h3>
+          <p>ロック画面の一部に英単語を重ねて表示し、日常的にインプットできる学習アプリ。</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Android</span></div>
+          <p><a href="https://github.com/<your-username>/vocab-wallpaper" target="_blank" rel="noopener">GitHub</a> · <a href="#">デモ</a></p>
+        </article>
+        <article class="card" aria-labelledby="p2-title">
+          <h3 id="p2-title">STARKベース署名集約</h3>
+          <p>Rescue/Anemoiの比較やAIR次数の最適化を通じて、証明生成の高速化を検証。</p>
+          <div class="tags"><span class="tag">Rust</span><span class="tag">Crypto</span></div>
+          <p><a href="https://github.com/<your-username>/stark-agg" target="_blank" rel="noopener">GitHub</a></p>
+        </article>
+        <article class="card" aria-labelledby="p3-title">
+          <h3 id="p3-title">Barcode × Number AR</h3>
+          <p>印刷マーカーとブラウザARを組み合わせて、クイズを重ねる学習体験。</p>
+          <div class="tags"><span class="tag">WebAR</span><span class="tag">A-Frame</span></div>
+          <p><a href="https://github.com/<your-username>/barcode-ar" target="_blank" rel="noopener">GitHub</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience / Timeline -->
+    <section id="experience" aria-labelledby="exp-title">
+      <div class="section-title"><h2 id="exp-title">経歴</h2></div>
+      <div class="card timeline">
+        <div class="tl-item"><time>2025</time><div><b>大学院</b>：暗号×UX研究。ポートフォリオ刷新。</div></div>
+        <div class="tl-item"><time>2024</time><div>学習ツール群を個人開発。STARK実装に着手。</div></div>
+        <div class="tl-item"><time>2023</time><div>Rust/Flutterを本格化。Webアプリの公開を開始。</div></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-title"><h2 id="contact-title">連絡先</h2></div>
+      <div class="card">
+        <p>ご連絡は <a href="mailto:you@example.com">you@example.com</a> / <a href="https://github.com/<your-username>" target="_blank" rel="noopener">GitHub</a> / <a href="https://x.com/<your-handle>" target="_blank" rel="noopener">X</a> まで。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <div>© <span id="year"></span> あなたの名前</div>
+        <div><a href="#top">▲ トップへ</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 構造化データ（必要に応じて編集） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "あなたの名前",
+    "url": "https://<your-username>.github.io/",
+    "sameAs": [
+      "https://github.com/<your-username>",
+      "https://x.com/<your-handle>"
+    ],
+    "jobTitle": "Software Developer",
+    "worksFor": {"@type":"Organization","name":"Tokyo University of Technology"}
+  }
+  </script>
+
+  <script>
+    // 年表示
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // テーマ切替（ライト/ダーク）
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    const themeBtn = document.getElementById('themeBtn');
+    function toggleTheme(){
+      root.classList.toggle('light');
+      const isLight = root.classList.contains('light');
+      themeBtn.setAttribute('aria-pressed', String(isLight));
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+    themeBtn.addEventListener('click', toggleTheme);
+
+    // モバイルメニュー
+    const menuBtn = document.getElementById('menuBtn');
+    const header = document.querySelector('header');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = header.classList.toggle('nav-open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+    });
+
+    // 外部リンクは新規タブ + rel 付与（安全対策）
+    for (const a of document.querySelectorAll('a[target="_blank"]')) {
+      a.rel = 'noopener';
+    }
+  </script>
+</body>
+</html>
